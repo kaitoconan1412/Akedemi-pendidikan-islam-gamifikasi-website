@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Fun Learning | BBM Pendidikan Islam</title>
+<style>
+:root{--green:#16785b;--deep:#105440;--mint:#e6f6ed;--yellow:#ffd76a;--blue:#e8f3ff;--ink:#20352e;--muted:#64756e;--white:#fff;--pink:#ffe8ed;--shadow:0 12px 32px #164b3714}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f5faf6;color:var(--ink)}
+header{background:linear-gradient(120deg,#0f634b,#22956f);color:white;padding:24px 5vw 30px;position:relative;overflow:hidden}
+header:after{content:"☾ ✦";position:absolute;right:6%;top:12px;font-size:70px;opacity:.16;letter-spacing:10px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+.logo{font-weight:850;letter-spacing:.3px;font-size:1.05rem}.pill{border:1px solid #ffffff66;border-radius:30px;padding:7px 12px;font-size:.8rem}
+.hero{max-width:1100px;margin:35px auto 5px;position:relative;z-index:1}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;margin:8px 0 12px;max-width:700px}.hero p{max-width:620px;color:#e4f5ed;line-height:1.6;margin:0}.hero .tag{color:#ffe08b;font-weight:750;font-size:.82rem;letter-spacing:1.3px}
+main{max-width:1100px;margin:28px auto;padding:0 20px 55px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;background:white;border-radius:20px;padding:18px 22px;box-shadow:var(--shadow);margin-bottom:27px}.welcome strong{font-size:1.05rem}.welcome p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.stars{background:#fff4cf;color:#946b00;padding:10px 14px;border-radius:14px;font-weight:800;white-space:nowrap}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 15px}.section-title h2{margin:0;font-size:1.4rem}.section-title p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.game-card{border:0;text-align:left;background:white;border-radius:20px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.2s;color:var(--ink);min-height:215px;display:flex;flex-direction:column}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #164b3722}.emoji{font-size:2.35rem;background:var(--mint);width:62px;height:62px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px}.game-card:nth-child(2) .emoji{background:var(--blue)}.game-card:nth-child(3) .emoji{background:#fff3d4}.game-card:nth-child(4) .emoji{background:var(--pink)}.game-card:nth-child(5) .emoji{background:#eee9ff}
+.game-card h3{margin:0 0 6px;font-size:1.05rem}.game-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}.play{margin-top:auto;padding-top:15px;color:var(--green);font-weight:800;font-size:.88rem}
+.panel{display:none;background:white;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);margin-top:22px}.panel.active{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h2{margin:0}.sub{color:var(--muted);margin:6px 0 18px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;cursor:pointer;font-size:.94rem}.btn-primary{background:var(--green);color:white}.btn-light{background:#edf5f0;color:var(--deep)}.btn-yellow{background:var(--yellow);color:#57400a}.btn:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:9px;background:#edf2ee;border-radius:9px;overflow:hidden;margin:15px 0 22px}.progress span{height:100%;display:block;background:#26a477;width:0;transition:.25s}
+.question{font-size:1.25rem;font-weight:800;line-height:1.4;margin:12px 0 18px}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.option{background:#f6faf7;border:2px solid #e5eee8;border-radius:14px;padding:14px;text-align:left;font-weight:650;cursor:pointer;color:var(--ink)}.option:hover{border-color:#7dc6a8}.option.correct{border-color:#1c9a69;background:#e7f8ef}.option.wrong{border-color:#dc6b72;background:#fff0f1}
+.feedback{min-height:28px;font-weight:750;margin:14px 0;color:var(--green)}.feedback.bad{color:#bd454d}.bottom-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}.score{font-weight:800;color:var(--deep);background:var(--mint);padding:8px 12px;border-radius:12px}
+.sort-list{display:grid;gap:9px;max-width:620px}.sort-item{display:flex;align-items:center;gap:10px;background:#f6faf7;border:2px solid #e5eee8;border-radius:13px;padding:10px}.sort-item span{flex:1;font-weight:700}.sort-item button{border:0;border-radius:9px;padding:7px 10px;background:#e3f1e9;cursor:pointer;font-size:1rem}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px}.match-card{min-height:76px;border:2px solid #e5eee8;background:#f8fbf9;border-radius:14px;padding:12px;font-weight:800;cursor:pointer;font-size:1rem}.match-card.selected{border-color:#218e68;background:#e8f7ef}.match-card.matched{border-color:#9bd8b8;background:#e7f8ef;opacity:.7;cursor:default}
+.result{text-align:center;padding:18px 8px}.result .big{font-size:3rem}.result h3{font-size:1.6rem;margin:8px}.result p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px}
+@media(max-width:600px){header{padding:18px 20px 26px}.hero{margin-top:27px}.welcome{align-items:flex-start;flex-direction:column}.stars{white-space:normal}.game-card{min-height:195px}.panel{padding:17px}.match-grid{grid-template-columns:1fr 1fr}.match-card{font-size:.9rem;padding:9px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="logo">☪ ISLAMIC FUN LEARNING</div><span class="pill">BBM DIGITAL • PENDIDIKAN ISLAM</span></nav>
+  <div class="hero"><div class="tag">BELAJAR • BERMAIN • BERAMAL</div><h1>Jom Teroka Dunia Pendidikan Islam!</h1><p>Belajar perkara asas Islam melalui permainan yang menyeronokkan. Pilih misi, jawab cabaran dan kumpulkan markah!</p></div>
+</header>
+<main>
+  <section class="welcome">
+    <div><strong>Assalamualaikum, adik-adik! 👋</strong><p>Pilih salah satu permainan di bawah untuk memulakan pembelajaran.</p></div>
+    <div class="stars">⭐ Jumlah markah: <span id="totalScore">0</span></div>
+  </section>
+  <div class="section-title"><div><h2>🎮 Pilih Permainan</h2><p>Lima misi ilmu menanti anda.</p></div></div>
+  <section class="games" id="gameGrid">
+    <button class="game-card" onclick="startGame('rukun')"><div class="emoji">🕌</div><h3>1. Cabaran Rukun Islam</h3><p>Uji pengetahuan tentang lima Rukun Islam.</p><span class="play">Mula bermain →</span></button>
+    <button class="game-card" onclick="startGame('wuduk')"><div class="emoji">💧</div><h3>2. Susun Langkah Wuduk</h3><p>Susun langkah asas berwuduk mengikut urutan.</p><span class="play">Mula bermain →</span></button>
+    <button class="game-card" onclick="startGame('hijaiyah')"><div class="emoji">🔤</div><h3>3. Misi Huruf Hijaiyah</h3><p>Padankan huruf Arab dengan nama hurufnya.</p><span class="play">Mula bermain →</span></button>
+    <button class="game-card" onclick="startGame('sirah')"><div class="emoji">📖</div><h3>4. Detektif Sirah</h3><p>Jawab soalan tentang Rasulullah SAW dan sirah.</p><span class="play">Mula bermain →</span></button>
+    <button class="game-card" onclick="startGame('akhlak')"><div class="emoji">💚</div><h3>5. Misi Akhlak Mulia</h3><p>Pilih tindakan terpuji dalam kehidupan seharian.</p><span class="play">Mula bermain →</span></button>
+  </section>
+  <section class="panel" id="gamePanel">
+    <div class="panel-head"><div><h2 id="gameTitle">Permainan</h2><div class="sub" id="gameDesc"></div></div><button class="btn btn-light" onclick="closeGame()">✕ Tutup</button></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="gameContent"></div>
+  </section>
+</main>
+<footer>© Islamic Fun Learning • Bahan Bantu Mengajar Pendidikan Islam</footer>
+<script>
+const quiz={
+rukun:{title:"🕌 Cabaran Rukun Islam",desc:"Pilih jawapan yang paling tepat.",questions:[
+["Berapakah bilangan Rukun Islam?",["Tiga","Lima","Enam"],1],
+["Rukun Islam yang pertama ialah…",["Mengucap dua kalimah syahadah","Menunaikan zakat","Berpuasa"],0],
+["Umat Islam wajib berpuasa pada bulan…",["Muharam","Syawal","Ramadan"],2],
+["Solat fardu sehari semalam dilakukan sebanyak…",["Tiga waktu","Lima waktu","Enam waktu"],1],
+["Ibadah haji diwajibkan kepada Muslim yang…",["Mampu","Masih kecil","Sedang bermusafir sahaja"],0]]},
+sirah:{title:"📖 Detektif Sirah",desc:"Kenali Rasulullah SAW melalui soalan sirah.",questions:[
+["Siapakah nama ibu Nabi Muhammad SAW?",["Aminah binti Wahab","Khadijah binti Khuwailid","Fatimah binti Asad"],0],
+["Di manakah Nabi Muhammad SAW dilahirkan?",["Madinah","Makkah","Taif"],1],
+["Apakah gelaran Nabi Muhammad SAW kerana sifat amanah baginda?",["Al-Faruq","Al-Amin","As-Siddiq"],1],
+["Siapakah isteri pertama Rasulullah SAW?",["Aisyah binti Abu Bakar","Hafsah binti Umar","Khadijah binti Khuwailid"],2],
+["Apakah nama gua tempat wahyu pertama diturunkan?",["Gua Thur","Gua Hira'","Gua Uhud"],1]]},
+akhlak:{title:"💚 Misi Akhlak Mulia",desc:"Pilih tindakan yang menunjukkan akhlak terpuji.",questions:[
+["Kamu ternampak rakan terjatuh. Apakah tindakan terbaik?",["Ketawakan dia","Bantu dan bertanya khabar","Terus berjalan"],1],
+["Apabila ibu bapa meminta bantuan, kita perlu…",["Menjawab dengan kasar","Berpura-pura tidak dengar","Membantu dengan baik"],2],
+["Rakan terlupa membawa pensel. Kamu boleh…",["Berkongsi pensel","Mengejeknya","Menyembunyikan alat tulis"],0],
+["Apabila melakukan kesalahan, kita hendaklah…",["Menyalahkan orang lain","Mengaku dan meminta maaf","Melarikan diri"],1],
+["Apakah adab ketika makan?",["Membazir makanan","Makan sambil mencela","Membaca doa dan makan dengan tertib"],2]]}
+};
+const wudukSteps=["Membaca basmalah","Membasuh kedua-dua tangan","Berkumur-kumur","Memasukkan air ke dalam hidung dan mengeluarkannya","Membasuh muka","Membasuh kedua-dua tangan hingga siku","Menyapu sebahagian kepala","Membasuh kedua-dua kaki hingga buku lali"];
+let current=null,index=0,score=0,total=0,answered=false,order=[],selected=null,matched=[];
+function startGame(type){
+ current=type;index=0;score=0;answered=false;selected=null;matched=[];
+ document.getElementById('gamePanel').classList.add('active');
+ document.getElementById('gameTitle').textContent=type==='wuduk'?'💧 Susun Langkah Wuduk':type==='hijaiyah'?'🔤 Misi Huruf Hijaiyah':quiz[type].title;
+ document.getElementById('gameDesc').textContent=type==='wuduk'?'Tekan anak panah untuk menyusun langkah mengikut urutan.':type==='hijaiyah'?'Pilih satu kad huruf dan padankan dengan nama yang betul.':quiz[type].desc;
+ if(type==='wuduk'){order=[...wudukSteps].sort(()=>Math.random()-.5);renderWuduk()}
+ else if(type==='hijaiyah'){renderHijaiyah()}
+ else renderQuiz();
+ document.getElementById('gamePanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeGame(){document.getElementById('gamePanel').classList.remove('active');current=null}
+function updateProgress(n,max){document.getElementById('progressBar').style.width=(n/max*100)+'%'}
+function renderQuiz(){
+ const q=quiz[current].questions[index];answered=false;updateProgress(index,5);
+ document.getElementById('gameContent').innerHTML=`<div class="bottom-row"><span class="score">Soalan ${index+1} / 5</span><span class="score">Markah: ${score}</span></div><div class="question">${q[0]}</div><div class="options">${q[1].map((a,i)=>`<button class="option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="bottom-row"><span></span><button class="btn btn-primary" id="nextBtn" onclick="nextQuiz()" disabled>${index===4?'Lihat keputusan':'Soalan seterusnya →'}</button></div>`;
+}
+function answerQuiz(choice){
+ if(answered)return;answered=true;const q=quiz[current].questions[index],buttons=[...document.querySelectorAll('.option')],correct=q[2];
+ buttons[correct].classList.add('correct');if(choice!==correct)buttons[choice].classList.add('wrong');else score++;
+ const f=document.getElementById('feedback');f.textContent=choice===correct?'✓ Syabas! Jawapan anda betul.':'Belum tepat. Jawapan yang betul: '+q[1][correct];if(choice!==correct)f.classList.add('bad');
+ document.getElementById('nextBtn').disabled=false;
+}
+function nextQuiz(){if(index<4){index++;renderQuiz()}else showResult(score,5)}
+function renderWuduk(){
+ updateProgress(0,1);
+ document.getElementById('gameContent').innerHTML=`<div class="question">Susun 8 langkah wuduk daripada langkah pertama hingga terakhir.</div><p class="sub">Gunakan butang ↑ dan ↓ untuk mengubah kedudukan.</p><div class="sort-list" id="sortList">${order.map((s,i)=>`<div class="sort-item"><b>${i+1}.</b><span>${s}</span><button onclick="moveStep(${i},-1)" ${i===0?'disabled':''}>↑</button><button onclick="moveStep(${i},1)" ${i===7?'disabled':''}>↓</button></div>`).join('')}</div><div class="feedback" id="sortFeedback"></div><div class="bottom-row"><span class="score">8 langkah wuduk</span><button class="btn btn-primary" onclick="checkWuduk()">Semak susunan</button></div>`;
+}
+function moveStep(i,d){const j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];renderWuduk()}
+function checkWuduk(){const correct=order.every((s,i)=>s===wudukSteps[i]);const f=document.getElementById('sortFeedback');if(correct){f.textContent='✓ Alhamdulillah! Semua langkah disusun dengan betul.';f.classList.remove('bad');score=10;document.querySelector('#gameContent .bottom-row button').disabled=true;setTimeout(()=>showResult(score,10),900)}else{f.textContent='Belum tepat. Cuba semak semula urutan langkah wuduk.';f.classList.add('bad')}}
+const pairs=[["ا","Alif"],["ب","Ba"],["ت","Ta"],["ث","Tha"],["ج","Jim"],["ح","Ha"]];
+function renderHijaiyah(){
+ let cards=[...pairs.map((p,i)=>({text:p[0],id:i,kind:'letter'})),...pairs.map((p,i)=>({text:p[1],id:i,kind:'name'}))].sort(()=>Math.random()-.5);
+ document.getElementById('gameContent').innerHTML=`<div class="bottom-row"><span class="score">Padanan: <span id="matchCount">0</span> / 6</span><span class="score">Markah: <span id="matchScore">0</span></span></div><div class="question">Cari pasangan huruf dan nama yang sepadan.</div><div class="match-grid">${cards.map((c,i)=>`<button class="match-card" data-id="${c.id}" data-kind="${c.kind}" onclick="pickMatch(this)">${c.text}</button>`).join('')}</div><div class="feedback" id="matchFeedback" aria-live="polite">Pilih dua kad untuk membuat padanan.</div><div class="bottom-row"><button class="btn btn-light" onclick="startGame('hijaiyah')">🔄 Susun semula</button><span></span></div>`;
+}
+function pickMatch(el){
+ if(el.classList.contains('matched')||el.classList.contains('selected'))return;
+ if(!selected){selected=el;el.classList.add('selected');return}
+ const first=selected;selected=null;first.classList.remove('selected');
+ if(first.dataset.id===el.dataset.id&&first.dataset.kind!==el.dataset.kind){
+ first.classList.add('matched');el.classList.add('matched');matched.push(el.dataset.id);
+ score=matched.length*2;document.getElementById('matchCount').textContent=matched.length;document.getElementById('matchScore').textContent=score;
+ document.getElementById('matchFeedback').textContent='✓ Tepat! Anda berjaya membuat padanan.';
+ if(matched.length===6)setTimeout(()=>showResult(score,12),700);
+ }else{el.classList.add('selected');selected=el;document.getElementById('matchFeedback').textContent='Belum sepadan. Cuba lagi!';document.getElementById('matchFeedback').classList.add('bad')}
+}
+function showResult(points,max){
+ total+=points;document.getElementById('totalScore').textContent=total;updateProgress(1,1);
+ const msg=points===max?'Cemerlang! Semua cabaran dijawab dengan tepat.':'Bagus! Teruskan usaha menambah ilmu.';
+ document.getElementById('gameContent').innerHTML=`<div class="result"><div class="big">${points===max?'🏆':'🌟'}</div><h3>${points===max?'Tahniah!':'Syabas!'}</h3><p>${msg}</p><div class="score" style="display:inline-block;font-size:1.1rem;margin:8px">Markah: ${points} / ${max}</div><p>Ilmu yang dipelajari menjadi panduan dalam kehidupan seharian.</p><button class="btn btn-primary" onclick="startGame('${current}')">Main semula</button> <button class="btn btn-light" onclick="closeGame()">Kembali ke menu</button></div>`;
+}
+</script>
+</body>
+</html>
